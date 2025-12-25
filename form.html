@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Анкета модели</title>
+    <script>
+        function sendForm() {
+            var name = document.getElementById("name").value;
+            var age = document.getElementById("age").value;
+            var height = document.getElementById("height").value;
+            var params = document.getElementById("params").value;
+            var exp = document.getElementById("exp").value;
+
+            var newWin = window.open("", "ResultWindow");
+
+            newWin.document.writeln("<html><head><title>Данные анкеты</title></head><body>");
+            newWin.document.writeln("<h1>Анкета модели</h1>");
+            newWin.document.writeln("<p><b>Имя:</b> " + name + "</p>");
+            newWin.document.writeln("<p><b>Возраст:</b> " + age + "</p>");
+            newWin.document.writeln("<p><b>Рост:</b> " + height + " см</p>");
+            newWin.document.writeln("<p><b>Параметры:</b> " + params + "</p>");
+            newWin.document.writeln("<p><b>Опыт:</b> " + exp + "</p>");
+            newWin.document.writeln("</body></html>");
+        }
+    </script>
+</head>
+<body>
+
+<h1>Анкета модели</h1>
+
+<form onsubmit="sendForm(); return false;">
+    Имя: <input type="text" id="name"><br><br>
+    Возраст: <input type="number" id="age"><br><br>
+    Рост (см): <input type="number" id="height"><br><br>
+    Параметры (90-60-90): <input type="text" id="params"><br><br>
+    Опыт:
+    <select id="exp">
+        <option>Есть</option>
+        <option>Нет</option>
+    </select><br><br>
+
+    <input type="submit" value="Отправить">
+</form>
+
+<hr>
+
+<a href="javascript:history.back()">Назад</a> |
+<a href="javascript:history.forward()">Вперёд</a>
+
+</body>
+</html>
